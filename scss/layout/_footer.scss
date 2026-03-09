@@ -1,0 +1,23 @@
+// =============================================
+// LAYOUT: Footer
+// =============================================
+
+@import '../abstracts/variables';
+
+.footer {
+  background-color: $color-dark;
+  color: $color-bg-soft;
+  text-align: center;
+  padding: $spacing-lg;
+  margin-top: 4rem;
+  font-size: 0.875rem;
+
+  &__text {
+    color: $color-muted;
+  }
+
+  &__brand {
+    color: $color-primary;
+    font-weight: 700;
+  }
+}

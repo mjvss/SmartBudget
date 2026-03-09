@@ -1,0 +1,80 @@
+// =============================================
+// PÁGINA: Landing Page – SmartBudget
+// =============================================
+
+@use 'sass:color';
+@import '../abstracts/variables';
+@import '../abstracts/mixins';
+
+// Hero Section
+.hero {
+  background-color: $color-dark;
+  color: $color-white;
+  padding: 10rem $spacing-lg;
+  text-align: center;
+  display: -ms-flexbox;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-image: url('../assets/images/hero-bg.jpg');
+  background-size: cover;
+
+  &__title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: $spacing-md;
+
+    span {
+      color: $color-primary;
+    }
+
+    @include respond-to(tablet) {
+      font-size: 1.75rem;
+    }
+  }
+
+  &__subtitle {
+    font-size: 1.125rem;
+    color: $color-muted;
+    max-width: 600px;
+    margin: 0 auto $spacing-lg;
+  }
+
+  &__cta {
+    display: inline-block;
+    padding: $spacing-md $spacing-lg * 2;
+    background-color: $color-primary;
+    color: $color-white;
+    border-radius: $border-radius-md;
+    font-weight: 700;
+    font-size: 1rem;
+    transition: background-color 0.2s ease;
+
+    &:hover {
+      background-color: color.adjust($color-primary, $lightness: -10%);
+      color: $color-white;
+    }
+  }
+}
+
+// Features Section
+.features {
+  padding: 4rem $spacing-lg;
+  max-width: 1200px;
+  margin: 0 auto;
+
+  &__title {
+    text-align: center;
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: $color-dark;
+    margin-bottom: 2.5rem;
+  }
+
+  &__grid {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: $spacing-lg;
+  }
+}

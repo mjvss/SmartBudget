@@ -1,0 +1,30 @@
+// =============================================
+// MIXINS – SmartBudget
+// =============================================
+
+@import 'variables';
+
+// Flexbox centrado
+@mixin flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+// Flexbox con separación
+@mixin flex-between {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+// Media queries
+@mixin respond-to($bp) {
+  @if $bp == mobile {
+    @media (max-width: $bp-mobile) { @content; }
+  } @else if $bp == tablet {
+    @media (max-width: $bp-tablet) { @content; }
+  } @else if $bp == desktop {
+    @media (max-width: $bp-desktop) { @content; }
+  }
+}

@@ -1,0 +1,51 @@
+// =============================================
+// LAYOUT: Header / Navbar
+// =============================================
+
+@import '../abstracts/variables';
+@import '../abstracts/mixins';
+
+.header {
+  background-color: $color-muted;
+  padding: 0.5rem $spacing-lg;
+  top: 0;
+  width: 100%;
+  position: sticky;
+  z-index: 100;
+
+  .navbar {
+    padding: 0;
+    margin: 0;
+  }
+
+  .navbar-brand {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: $color-primary;
+    letter-spacing: 0.5px;
+    margin-right: auto;
+    padding: 0;
+
+    img {
+      height: 65px;
+      width: auto;
+    }
+  }
+
+  .nav-link {
+    color: $color-bg-soft !important;
+    font-size: 0.9rem;
+    transition: color 0.2s ease;
+    margin-left: $spacing-lg;
+
+    &:hover {
+      color: $color-primary !important;
+    }
+  }
+
+  @include respond-to(tablet) {
+    .navbar-nav {
+      margin-left: auto !important;
+    }
+  }
+}

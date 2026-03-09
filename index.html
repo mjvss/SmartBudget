@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartBudget</title>
+    <!-- Bootstrap 4 CDN -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css" integrity="sha384-xOolHFLEh07PJGoPkLv1IbcEPTNtaed2xpHsD9ESMhqIYd0nLMwNLD69Npy4HI+N" crossorigin="anonymous">
+  <!-- SCSS compilado -->
+  <link rel="stylesheet" href="css/style.css">
+
+</head>
+<body>
+<!-- ============================================
+    HEADER
+    Bootstrap Navbar + clases BEM
+  ============================================= -->
+  <header class="header">
+    <nav class="navbar navbar-expand-md navbar-dark w-100">
+      <!-- Logo -->
+      <a class="navbar-brand" href="#inicio">
+        <img src="assets/images/logo-cohorte-vue.svg" alt="Logo SmartBudget" />
+      </a>
+
+      <!-- Hamburguesa solo para mobile -->
+      <button
+        class="navbar-toggler"
+        type="button"
+        data-toggle="collapse"
+        data-target="#navMenu"
+        aria-controls="navMenu"
+        aria-expanded="false"
+        aria-label="Abrir menú"
+      >
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <!-- Navegación -->
+      <div class="collapse navbar-collapse ml-auto" id="navMenu">
+        <ul class="navbar-nav ml-auto">
+          <li class="nav-item">
+            <a class="nav-link" href="#features">Funcionalidades</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#planes">Planes</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#contacto">Contacto</a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+  <!-- ============================================
+    MAIN
+  ============================================= -->
+  <main>
+    <!-- Componente Hero Principal -->
+      <section class="hero" id="inicio">
+      <h1 class="hero__title">
+        Tu dinero, bajo <span>control inteligente</span>
+      </h1>
+      <p class="hero__subtitle">
+        SmartBudget te ayuda a visualizar, organizar y optimizar
+        tus finanzas personales de forma simple y efectiva.
+      </p>
+      <a href="#features" class="hero__cta">Empieza gratis</a>
+    </section>
+
+
+    <!-- Sección de características -->
+    <section class="features" id="features">
+      <h2 class="features__title">¿Qué puedes hacer con SmartBudget?</h2>
+
+      <!-- Cards -->
+      <div class="features__grid">
+
+        <!-- Card 1: Componente BEM -->
+        <!-- Referencia: card-mockup.svg -->
+        <article class="card card--highlight">
+          <div class="card__image card__image--placeholder">
+            📊 Gráfico de gastos
+          </div>
+          <h3 class="card__title">Seguimiento de gastos</h3>
+          <p class="card__subtitle">
+            Registra y visualiza en qué gastas cada mes.<br />
+            Identifica patrones y toma mejores decisiones.
+          </p>
+          <div class="card__social">
+            <span class="card__social-label">Comparte</span>
+            <div class="card__social-buttons">
+              <button class="card__social-btn" aria-label="Compartir en LinkedIn">in</button>
+              <button class="card__social-btn" aria-label="Ver en GitHub">GH</button>
+            </div>
+          </div>
+          <a href="#" class="card__cta">Ver demo</a>
+        </article>
+
+        <!-- Card 2 -->
+        <article class="card">
+          <div class="card__image card__image--placeholder">
+            🎯 Meta de ahorro
+          </div>
+          <h3 class="card__title">Metas de ahorro</h3>
+          <p class="card__subtitle">
+            Define objetivos financieros y monitorea<br />
+            tu progreso semana a semana.
+          </p>
+          <div class="card__social">
+            <span class="card__social-label">Comparte</span>
+            <div class="card__social-buttons">
+              <button class="card__social-btn" aria-label="Compartir en LinkedIn">in</button>
+              <button class="card__social-btn" aria-label="Ver en GitHub">GH</button>
+            </div>
+          </div>
+          <a href="#" class="card__cta">Crear meta</a>
+        </article>
+
+        <!-- Card 3 -->
+        <article class="card">
+          <div class="card__image card__image--placeholder">
+            🔔 Alertas
+          </div>
+          <h3 class="card__title">Alertas inteligentes</h3>
+          <p class="card__subtitle">
+            Recibe notificaciones cuando te acerques<br />
+            al límite de tu presupuesto mensual.
+          </p>
+          <div class="card__social">
+            <span class="card__social-label">Comparte</span>
+            <div class="card__social-buttons">
+              <button class="card__social-btn" aria-label="Compartir en LinkedIn">in</button>
+              <button class="card__social-btn" aria-label="Ver en GitHub">GH</button>
+            </div>
+          </div>
+          <a href="#" class="card__cta">Activar alertas</a>
+        </article>
+
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- ============================================
+    FOOTER
+  ============================================= -->
+    <footer class="footer" id="contacto">
+    <p class="footer__text">
+      © 2024 <span class="footer__brand">SmartBudget</span> – Todos los derechos reservados.
+    </p>
+  </footer>
+  
+  <!-- ============================================
+    JS BOOTSTRAP 4 + JQUERY
+  ============================================= --> 
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.slim.min.js" integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js" integrity="sha384-9/reFTGAW83EW2RDu2S0VKaIzap3H66lZH81PoYlFhbGU+6BZp6G7niu735Sk7lN" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.min.js" integrity="sha384-+sLIOodYLS7CIrQpBjl+C7nPvqq+FbNUBDunl/OZv93DB7Ln/533i8e/mZXLi/P+" crossorigin="anonymous"></script>
+</body>
+</html>

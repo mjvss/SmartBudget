@@ -1,0 +1,22 @@
+// =============================================
+// Archivo principal de SCSS para compilar a CSS
+
+// 1. Abstracts (sin output CSS propio)
+@import 'abstracts/variables';
+@import 'abstracts/mixins';
+
+// 2. Base
+@import 'base/reset';
+
+// 3. Components
+@import 'components/card';
+
+// 4. Layout
+@import 'layout/header';
+@import 'layout/footer';
+
+// 5. Pages
+@import 'pages/landing';
+
+// 6. Vendors
+@import 'vendors/bootstrap-overrides';
