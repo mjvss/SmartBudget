@@ -1,123 +1,109 @@
 // =============================================
-// COMPONENTE: Card
+// COMPONENTE: Feature Card
 // Metodología: BEM
-// Referencia: card-mockup.svg / STYLEGUIDE.md
 // =============================================
 
+// Módulo de color de Sass 4.0+
 @use 'sass:color';
 @import '../abstracts/variables';
 @import '../abstracts/mixins';
 
-// Bloque principal
-.card {
+.feature-card {
   background-color: $color-white;
-  border: 2px solid $color-dark;
   border-radius: $border-radius-lg;
-  padding: $spacing-lg;
-  max-width: 320px;
-  width: 100%;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
 
-  // ELEMENT: imagen del card
-  &__image {
-    width: 100%;
-    height: 160px;
-    background-color: #F8F9FA;
-    border-radius: $border-radius-md;
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 26px rgba($color-dark, 0.16);
+  }
+
+  &__media {
     @include flex-center;
-    margin-bottom: $spacing-lg;
-    overflow: hidden;
+    min-height: 180px;
+    padding: $spacing-md;
+    background-color: $color-bg-soft;
 
-    img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    // Placeholder cuando no hay imagen
-    &--placeholder {
-      color: $color-muted;
-      font-size: 0.875rem;
+    @include respond-to(md) {
+      min-height: 220px;
+      padding: $spacing-lg;
     }
   }
 
-  // ELEMENTO: título
+  &__image {
+    width: 100%;
+    max-height: 150px;
+    object-fit: contain;
+    margin: 0 auto;
+
+    @include respond-to(md) {
+      max-height: 170px;
+    }
+  }
+
+  &__body {
+    padding: $spacing-lg;
+  }
+
   &__title {
-    font-size: 1.125rem;
+    font-size: $font-size-body;
     font-weight: 700;
     color: $color-dark;
     margin-bottom: $spacing-sm;
+
+    @include respond-to(md) {
+      font-size: $font-size-h5;
+    }
   }
 
-  // ELEMENTO: subtítulo / descripción
-  &__subtitle {
-    font-size: 0.875rem;
+  &__text {
+    font-size: $font-size-small;
     color: $color-muted;
     margin-bottom: $spacing-lg;
-    line-height: 1.5;
+    line-height: 1.6;
   }
 
-  // ELEMENTO: acciones sociales (contenedor)
   &__social {
-    @include flex-between;
-    margin-bottom: $spacing-lg;
-
-    // Etiqueta "Redes sociales"
-    &-label {
-      font-size: 0.75rem;
-      font-weight: 600;
-      color: #8A94A0;
-    }
-
-    // Grupo de botones
-    &-buttons {
-      display: flex;
-      gap: $spacing-sm;
-    }
+    @include flex-center;
+    gap: $spacing-sm;
   }
 
-  // ELEMENTO: botón social individual
+  &__social-label {
+    font-size: $font-size-xs;
+    font-weight: 600;
+    color: #8A94A0;
+    margin-bottom: 0;
+  }
+
+  &__social-buttons {
+    display: flex;
+    gap: $spacing-sm;
+  }
+
   &__social-btn {
-    width: 36px;
-    height: 28px;
-    background-color: $color-light-green;
+    min-width: 42px;
     border-radius: $border-radius-sm;
-    border: none;
-    cursor: pointer;
-    @include flex-center;
-    font-size: 0.75rem;
+    font-size: $font-size-xs;
     font-weight: 700;
-    color: $color-primary;
-    transition: background-color 0.2s ease;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 
     &:hover {
-      background-color: $color-primary;
+      background-color: color.adjust($color-primary, $lightness: -10%);
+      border-color: color.adjust($color-primary, $lightness: -10%);
       color: $color-white;
     }
   }
 
-  // ELEMENTO: botón CTA
   &__cta {
-    display: block;
     width: 100%;
-    padding: $spacing-md;
-    background-color: $color-primary;
-    color: $color-white;
-    border: none;
     border-radius: $border-radius-md;
-    font-size: 0.9375rem;
+    font-size: $font-size-body;
     font-weight: 700;
-    text-align: center;
-    cursor: pointer;
-    transition: background-color 0.2s ease;
+    padding: $spacing-sm $spacing-md;
 
-    &:hover {
-      background-color: color.adjust($color-primary, $lightness: -10%);
+    @include respond-to(md) {
+      padding: $spacing-md;
     }
-  }
-
-  // MODIFIER: versión destacada
-  &--highlight {
-    border-color: $color-primary;
-    box-shadow: 0 4px 20px rgba($color-primary, 0.2);
   }
 }

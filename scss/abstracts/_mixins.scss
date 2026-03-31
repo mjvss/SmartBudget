@@ -1,5 +1,6 @@
 // =============================================
 // MIXINS – SmartBudget
+// Enfoque: Mobile-First
 // =============================================
 
 @import 'variables';
@@ -18,13 +19,18 @@
   align-items: center;
 }
 
-// Media queries
-@mixin respond-to($bp) {
-  @if $bp == mobile {
-    @media (max-width: $bp-mobile) { @content; }
-  } @else if $bp == tablet {
-    @media (max-width: $bp-tablet) { @content; }
-  } @else if $bp == desktop {
-    @media (max-width: $bp-desktop) { @content; }
+// Media queries (Mobile-First: min-width)
+// Uso: @include respond-to(sm) { estilos aquí }
+@mixin respond-to($breakpoint) {
+  @if $breakpoint == xs {
+    @media (min-width: $breakpoint-xs) { @content; }
+  } @else if $breakpoint == sm {
+    @media (min-width: $breakpoint-sm) { @content; }
+  } @else if $breakpoint == md {
+    @media (min-width: $breakpoint-md) { @content; }
+  } @else if $breakpoint == lg {
+    @media (min-width: $breakpoint-lg) { @content; }
+  } @else if $breakpoint == xl {
+    @media (min-width: $breakpoint-xl) { @content; }
   }
 }

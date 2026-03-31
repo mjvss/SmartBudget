@@ -1,101 +1,151 @@
-<p align="center">
-  <img src="./images/logo-cohorte-vue.svg" alt="Cohorte Vue Logo" width="120" />
-</p>
+# Style Guide – SmartBudget
 
-# 🎨 Style Guide – Cohorte Vue
+Sistema de diseño y lineamientos visuales usados en la landing page de **SmartBudget**.
 
-Sistema de diseño y lineamientos visuales oficiales para los componentes UI de **Cohorte Vue**.
-
-Este documento define **estructura, jerarquía visual y reglas de uso**, con el objetivo de mantener consistencia entre diseño y desarrollo.
+Este documento define los bloques visuales realmente presentes en el proyecto y funciona como referencia para mantener consistencia entre HTML, SCSS y Bootstrap 4.
 
 ---
 
-## 📌 1. Objetivo del Style Guide
+## 1. Objetivo
 
-- Establecer un lenguaje visual común
-- Reducir ambigüedades entre diseño y desarrollo
-- Facilitar la reutilización de componentes
-- Servir como referencia viva dentro del repositorio
+- Mantener una identidad visual coherente en toda la landing.
+- Documentar los bloques BEM que hoy existen en el código.
+- Diferenciar claramente qué resuelve Bootstrap y qué resuelve el estilo propio del proyecto.
 
-> Si no está documentado, no forma parte del sistema.
-
----
-
-## 🧩 2. Componente: Card
-
-El componente **Card** se utiliza para agrupar contenido relacionado y guiar al usuario hacia una acción principal (CTA).
+> Si un bloque o elemento aparece aquí, debe existir en `index.html` o en los parciales SCSS del proyecto.
 
 ---
 
-## 🧱 3. Wireframe
+## 2. Sistema de Bloques
 
-El wireframe representa **la estructura base del componente**, sin estilos visuales finales.
+### Hero
 
-- No define colores
-- No define tipografía
-- Se enfoca en jerarquía y layout
+- Bloque: `.hero`
+- Elementos documentados: `.hero__title`, `.hero__subtitle`, `.hero__cta`
+- Uso: encabezado principal de la landing y llamada a la acción inicial.
 
-![Wireframe Card](./images/card-wireframe.svg)
+### Feature Card
+
+- Bloque: `.feature-card`
+- Elementos documentados:
+  - `.feature-card__media`
+  - `.feature-card__image`
+  - `.feature-card__body`
+  - `.feature-card__title`
+  - `.feature-card__text`
+  - `.feature-card__social`
+  - `.feature-card__social-label`
+  - `.feature-card__social-buttons`
+  - `.feature-card__social-btn`
+  - `.feature-card__cta`
+- Uso: presentar funcionalidades principales de SmartBudget.
+
+### Plan
+
+- Bloque: `.plan`
+- Elementos documentados:
+  - `.plan__badge`
+  - `.plan__header`
+  - `.plan__title`
+  - `.plan__price`
+  - `.plan__period`
+  - `.plan__description`
+  - `.plan__body`
+  - `.plan__list`
+  - `.plan__item`
+  - `.plan__item--muted`
+  - `.plan__cta`
+- Modificador documentado: `.plan--premium`
+- Uso: presentar los planes Básico y Premium.
+
+### FAQ
+
+- Bloque: `.faq`
+- Elementos documentados en SCSS:
+  - `.faq__item`
+  - `.faq__header`
+  - `.faq__button`
+  - `.faq__body`
+- Estado documentado: `.faq__button.collapsed` gestionado por Bootstrap.
+- Uso: contenedor de la sección de preguntas frecuentes, apoyado por el accordion de Bootstrap 4.
+
+### Footer
+
+- Bloque: `.footer`
+- Elementos documentados:
+  - `.footer__container`
+  - `.footer__content`
+  - `.footer__text`
+  - `.footer__brand`
+  - `.footer__legal`
+  - `.footer__link`
+  - `.footer__separator`
+- Uso: cierre institucional y enlaces legales.
 
 ---
 
-## 🎨 4. Mockup
+## 3. Integración con Bootstrap 4
 
-El mockup aplica la **identidad visual de Cohorte Vue** sobre el wireframe.
+Bootstrap se usa para estructura y comportamiento base:
 
-- Paleta de colores oficial
-- Jerarquía visual clara
-- Diferenciación entre acciones principales y secundarias
+- `navbar`, `navbar-expand-md`, `collapse`, `navbar-toggler`
+- `row`, `col-*`, `container`
+- `card`, `card-body`, `card-header`
+- `btn`, `btn-primary`, `btn-outline-primary`
+- `modal`, `modal-dialog`, `modal-content`
+- `accordion` y `collapse` en FAQ
 
-![Mockup Card](./images/card-mockup.svg)
+La identidad visual del proyecto se construye encima con BEM y SCSS.
 
 ---
 
-## 🧠 5. Anatomía del Componente
+## 4. Tokens Visuales
 
-```text
-Card
-├── Image
-├── Title
-├── Subtitle
-├── Social Actions
-│   ├── LinkedIn
-│   └── GitHub
-└── CTA (Call To Action)
-```
+### Paleta de colores
 
-## 6. Metodología de Estilo
+- Primario: `#42b883`
+- Dark: `#35495e`
+- Muted: `#6b7c8f`
+- Warning: `#FF5555`
+- Background soft: `#f9feff`
+- Blanco: `#ffffff`
+- Light green: `#E9F5F0`
 
-- Nomenclatura CSS OOSS(Desarrollo), BEM(Mantenimiento)
-- Organización CSS SMACSS(Trabajar por módulos)
+### Tipografía
 
-## 7. Organización de Roles
+- Fuente principal: `"Helvetica Neue", Helvetica, Arial, sans-serif`
+- Base: `16px`
+- Escala presente en variables:
+  - `2.5rem`, `2.25rem`, `2rem`, `1.5rem`, `1.25rem`, `1.125rem`, `1rem`, `0.875rem`, `0.75rem`, `0.65rem`
 
-- Documentación guía de estilos: EL gran YO
-- Documentación README.md : Antonio "Vodanovic" Arriagada
-- Diseñadores : Josseline Salas - Leonardo "Di Caprio" Valenzuela
+### Espaciado
 
-## Paleta de Colores
+- `0.5rem`
+- `1rem`
+- `1.5rem`
 
-- Primario #42b883
-- Color dark #35495e
-- Color Muted #6b7c8f
-- Warning #FF5555
-- Background soft #f9feff
+### Bordes y radios
 
-## Fuentes Estandar
+- Radio pequeño: `6px`
+- Radio medio: `8px`
+- Radio grande: `16px`
 
-- Arial, Helvetica, Sans-serif
+---
 
-## Espaciado
+## 5. Recursos Visuales
 
-- Espaciado SM 0.5 REM
-- Espaciado medio MD 1 REM
-- Espaciado LG 1.5 REM
+Los recursos gráficos referenciados en el proyecto se encuentran en `assets/images/`.
 
-## Bordes
+- Wireframe del componente card: `assets/images/card-wireframe.svg`
+- Mockup del componente card: `assets/images/card-mockup.svg`
+- Imágenes de funcionalidades: `assets/images/card1.png`, `card2.png`, `card3.png`
+- Imagen de apoyo/modal: `assets/images/modal.png`
+- Fondo hero: `assets/images/hero.png`
 
-- Border 0.5 EM
-- Radius small 6 px
-- Radius MD 8 px
-- Radius large 16 px
+---
+
+## 6. Regla de Mantenimiento
+
+- No documentar bloques que no existan en `index.html` o en SCSS.
+- Si se cambia una clase BEM en el código, este documento debe actualizarse en la misma pasada.
+- Si un componente depende de Bootstrap para su estructura, eso debe indicarse explícitamente en la documentación.

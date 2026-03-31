@@ -9,23 +9,13 @@
 .btn-primary {
   background-color: $color-primary;
   border-color: $color-primary;
-
-  &:hover,
-  &:focus {
+  &:hover, &:focus {
     background-color: color.adjust($color-primary, $lightness: -10%);
     border-color: color.adjust($color-primary, $lightness: -10%);
   }
+}
 
 // Override navbar de Bootstrap
 .navbar-dark {
   background-color: $color-dark !important;
-}
-
-.nav-link {
-  color: $color-bg-soft !important;
-
-  &:hover {
-    color: $color-primary !important;
-  }
-}
 }

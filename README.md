@@ -38,9 +38,9 @@ Siguiendo las buenas prácticas de SASS, el proyecto se organiza de la siguiente
 ├── scss/               # Archivos fuente de SASS
 │   ├── abstracts/      # Variables, mixins y funciones
 │   ├── base/           # Reset, tipografía y estilos globales
-│   ├── components/     # Botones, cards, modales (BEM)
-│   ├── layout/         # Header, footer, grid system
-│   ├── pages/          # Estilos específicos de la landing
+│   ├── components/     # Componentes reutilizables como feature-card
+│   ├── layout/         # Header y footer
+│   ├── pages/          # Hero, planes y FAQ de la landing
 │   ├── vendors/        # Overrides de Bootstrap 4
 │   └── main.scss       # Archivo central de importación
 ├── assets/             # Imágenes y recursos visuales
@@ -54,25 +54,28 @@ Siguiendo las buenas prácticas de SASS, el proyecto se organiza de la siguiente
 
 ### 1. Nomenclatura BEM
 
-Se seleccionó la metodología **BEM** para el desarrollo de componentes. Esto permite que el código sea autodocumentado y evita conflictos de especificidad.
+Se seleccionó la metodología **BEM** para los componentes visuales propios del proyecto. Esto permite que el código sea autodocumentado y evita conflictos de especificidad entre estilos personalizados y clases del framework.
 
-- _Ejemplo:_ `.navbar__link--active`, `.card__button`.
+- _Ejemplos reales del proyecto:_ `.hero__cta`, `.feature-card__title`, `.plan__price`, `.plan--premium`, `.faq__button`, `.footer__link`.
 
 ### 2. Layout y Responsividad
 
 Se utilizó un enfoque **Mobile-First**:
 
-- **Bootstrap Grid:** Para la estructura general.
-- **Custom Flexbox:** Para alineaciones precisas dentro de los componentes.
+- **Bootstrap Grid:** Para la estructura general de secciones, cards, accordion, navbar y modal.
+- **BEM + SCSS:** Para la identidad visual de bloques como `feature-card`, `plan`, `hero`, `faq` y `footer`.
 - **Breakpoints SASS:** Manejados mediante mixins para mantener el código limpio.
 
 ### 3. Integración de Bootstrap 4
 
 Se incorporó el framework para acelerar el desarrollo de elementos complejos como:
 
-- Menús de navegación colapsables.
-- Ventanas modales de interacción.
-- Sistema de alertas y botones consistentes.
+- Menú de navegación colapsable.
+- Ventana modal de interacción.
+- Accordion de preguntas frecuentes.
+- Grid responsivo y botones base.
+
+Bootstrap resuelve estructura y comportamiento; BEM organiza los estilos propios del proyecto sin reemplazar el framework.
 
 ---
 

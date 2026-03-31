@@ -4,6 +4,11 @@
 
 @import '../abstracts/variables';
 
+@font-face {
+  font-family: 'Helvetica Neue';
+  src: url('../assets/helvetica-neue-5/HelveticaNeueMedium.otf') format('otf');
+}
+
 *,
 *::before,
 *::after {
@@ -18,7 +23,7 @@ html {
 }
 
 body {
-  font-family: $font-base;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
   background-color: $color-bg-soft;
   color: $color-dark;
   line-height: 1.5;

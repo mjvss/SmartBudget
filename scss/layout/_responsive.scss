@@ -1,0 +1,58 @@
+// =============================================
+// Breakpoints utilizados en SmartBudget
+// =============================================
+// Estrategia: Mobile-First (estilos base para móvil, media queries para escritorio)
+//
+// xs: 0px       → dispositivos móviles pequeños (default)
+// sm: 576px     → teléfonos horizontales y tablets pequeñas
+// md: 768px     → tablets (default responsive)
+// lg: 992px     → computadoras pequeñas
+// xl: 1200px    → pantallas grandes
+//
+// Variables definidas en: scss/abstracts/_variables.scss
+// Mapeo: $breakpoint-xs, $breakpoint-sm, $breakpoint-md, $breakpoint-lg, $breakpoint-xl
+
+// ─────────────────────────────────────────
+// Mixin Principal: respond-to($breakpoint)
+// ─────────────────────────────────────────
+// Ubicación: scss/abstracts/_mixins.scss
+// Propósito: Centralizar media queries evitando duplicación y errores
+//
+// Uso:
+//   .elemento {
+//     font-size: 1rem;        // Móvil (xs)
+//
+//     @include respond-to(md) {
+//       font-size: 1.5rem;    // Tablet+ (768px+)
+//     }
+//   }
+//
+// Esto compila a:
+//   .elemento { font-size: 1rem; }
+//   @media (min-width: 768px) {
+//     .elemento { font-size: 1.5rem; }
+//   }
+
+// ─────────────────────────────────────────
+// Arquitectura Responsive en SmartBudget
+// ─────────────────────────────────────────
+// Los estilos responsivos están distribuidos en componentes individuales
+// (en lugar de centralizados aquí) porque cada bloque BEM maneja su propia
+// adaptación al tamaño de pantalla. Esto mantiene cohesión: estilos móvil
+// y desktop juntos en el mismo archivo.
+//
+// Archivos que utilizan @include respond-to(md):
+// • scss/layout/_header.scss     → navbar toggleable en móvil
+// • scss/layout/_footer.scss     → flex direction y gaps adaptables
+// • scss/components/_card.scss   → tamaños y espaciado escalables
+// • scss/pages/_landing.scss     → secciones hero, plans, faq responsivas
+//
+// Para entender la estrategia completa, ver cada archivo mencionado arriba.
+
+// ─────────────────────────────────────────
+// Notas de Implementación
+// ─────────────────────────────────────────
+// • Mobile-first: estilos base son para móvil (xs), media queries agregan/sobrescriben para pantallas mayores
+// • Breakpoint principal: md (768px) es donde ocurre la mayoría de cambios visuales
+// • No usar @media queries directamente: siempre pasar a través del mixin respond-to()
+// • Evitar: .elemento { @media (min-width: 768px) { ... } } → usar: @include respond-to(md) { ... }

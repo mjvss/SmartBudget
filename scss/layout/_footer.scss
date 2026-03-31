@@ -1,23 +1,71 @@
 // =============================================
 // LAYOUT: Footer
+// Metodología: BEM
 // =============================================
 
 @import '../abstracts/variables';
+@import '../abstracts/mixins';
 
 .footer {
   background-color: $color-dark;
-  color: $color-bg-soft;
-  text-align: center;
+  color: $color-white;
   padding: $spacing-lg;
   margin-top: 4rem;
-  font-size: 0.875rem;
+
+  &__container {
+    max-width: 1200px;
+    margin: 0 auto;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-md;
+  }
+
+  &__content {
+    font-size: $font-size-small;
+  }
 
   &__text {
-    color: $color-muted;
+    margin: 0;
   }
 
   &__brand {
-    color: $color-primary;
     font-weight: 700;
+    color: $color-primary;
+  }
+
+  // Enlaces
+  &__legal {
+    display: flex;
+    justify-content: center;
+    gap: $spacing-md;
+    font-size: $font-size-small;
+  }
+
+  &__link {
+    color: $color-bg-soft;
+    text-decoration: none;
+    transition: color 0.2s ease;
+
+    &:hover {
+      color: $color-primary;
+      text-decoration: underline;
+    }
+  }
+
+  &__separator {
+    color: $color-muted;
+  }
+
+  // Responsive
+  @include respond-to(md) {
+    &__legal {
+      flex-direction: column;
+      gap: $spacing-sm;
+    }
+
+    &__separator {
+      display: none;
+    }
   }
 }
